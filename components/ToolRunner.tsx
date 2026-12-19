@@ -6,7 +6,6 @@ import { TOOLS } from "@/lib/tools";
 
 interface Res { name: string; url: string; size: number }
 const fmt = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-const isPdf = (f: File) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
 
 export default function ToolRunner({ slug }: { slug: string }) {
   const tool = TOOLS.find((t) => t.slug === slug)!;
@@ -25,8 +24,8 @@ export default function ToolRunner({ slug }: { slug: string }) {
   useEffect(() => () => resRef.current.forEach((r) => URL.revokeObjectURL(r.url)), []);
 
   const add = (list: FileList | File[]) => {
-    const all = Array.from(list), pdfs = all.filter(isPdf);
-    setErr(pdfs.length < all.length ? "Only PDF files are supported here." : "");
+    const all = Array.from(list), pdfs = all.filter((f) => tool.exts.some((e) => f.name.toLowerCase().endsWith(e)));
+    setErr(pdfs.length < all.length ? `Only ${tool.exts.join(", ")} files are supported here.` : "");
     if (!pdfs.length) return;
     setFiles((p) => (tool.multi ? [...p, ...pdfs] : [pdfs[0]]));
     free();
@@ -39,20 +38,20 @@ export default function ToolRunner({ slug }: { slug: string }) {
     try {
       await new Promise((r) => setTimeout(r, 30));
       const outs = await tool.run(files, vals);
-      setRes(outs.map((o) => { const b = new Blob([o.bytes as BlobPart], { type: "application/pdf" }); return { name: o.name, url: URL.createObjectURL(b), size: b.size }; }));
+      setRes(outs.map((o) => { const b = new Blob([o.bytes as BlobPart], { type: o.mime ?? "application/pdf" }); return { name: o.name, url: URL.createObjectURL(b), size: b.size }; }));
     } catch (e) { setErr((e as Error).message || "Something went wrong."); }
     finally { lock.current = false; setBusy(false); }
   };
 
   return (
     <div className="space-y-6">
-      <input ref={inp} type="file" accept="application/pdf,.pdf" multiple={tool.multi} className="hidden" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
+      <input ref={inp} type="file" accept={tool.exts.join(",")} multiple={tool.multi} className="hidden" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
       <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
         className={`rounded-3xl border-2 border-dashed p-8 text-center transition ${over ? "border-brand-500 bg-brand-50" : "border-brand-100 bg-brand-50/50 hover:border-brand-500"}`}>
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white"><UploadCloud className="h-6 w-6" /></div>
-        <p className="mt-3 font-semibold">{tool.multi ? "Drop PDFs here" : "Drop a PDF here"}</p>
+        <p className="mt-3 font-semibold">{tool.multi ? `Drop ${tool.kind} files here` : `Drop a ${tool.kind} file here`}</p>
         <button onClick={() => inp.current?.click()} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 font-semibold text-white hover:bg-brand-600">
-          <Plus className="h-5 w-5" /> {files.length && tool.multi ? "Add more PDFs" : "Choose PDF"}
+          <Plus className="h-5 w-5" /> {files.length && tool.multi ? "Add more files" : "Choose file"}
         </button>
       </div>
 
@@ -100,7 +99,7 @@ export default function ToolRunner({ slug }: { slug: string }) {
 
       {res.length > 0 && (
         <section aria-live="polite" className="rounded-3xl border border-brand-100 bg-brand-50 p-5">
-          <h2 className="text-lg font-semibold">Done! {res.length > 1 ? `${res.length} files ready` : "Your PDF is ready"}</h2>
+          <h2 className="text-lg font-semibold">Done! {res.length > 1 ? `${res.length} files ready` : "Your file is ready"}</h2>
           <ul className="mt-3 space-y-2">
             {res.map((r) => (
               <li key={r.name} className="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-3">
