@@ -1,5 +1,7 @@
 import { FileImage, Lock, MousePointerClick, Download, ListOrdered } from "lucide-react";
+import Link from "next/link";
 import Converter from "@/components/Converter";
+import ToolsGrid from "@/components/ToolsGrid";
 
 const steps = [
   { icon: FileImage, t: "Add images", d: "Drop or browse JPG, PNG and WEBP files." },
@@ -15,6 +17,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white"><FileImage className="h-5 w-5" /></span>
           <span className="text-lg font-bold tracking-tight">Manish Image To PDF</span>
+          <Link href="#tools" className="ml-auto text-sm font-medium text-brand-600 hover:underline">All tools</Link>
         </div>
       </header>
 
@@ -28,6 +31,8 @@ export default function Home() {
         </section>
 
         <Converter />
+
+        <ToolsGrid />
 
         <section className="mt-20" aria-labelledby="how-h">
           <h2 id="how-h" className="text-center text-2xl font-bold">How it works</h2>
