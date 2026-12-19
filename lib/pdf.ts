@@ -48,8 +48,8 @@ export async function validateImage(file: File): Promise<void> {
 
 export async function buildPdf(files: File[], s: PdfSettings, onProgress: (done: number) => void): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
-  pdf.setProducer("Manish Image To PDF");
-  pdf.setCreator("Manish Image To PDF");
+  pdf.setProducer("iCreatePDF");
+  pdf.setCreator("iCreatePDF");
   const margin = s.marginMm * MM;
 
   for (let i = 0; i < files.length; i++) {
@@ -77,5 +77,5 @@ export async function buildPdf(files: File[], s: PdfSettings, onProgress: (done:
 
 export function defaultFilename(): string {
   const d = new Date(); const p = (n: number) => String(n).padStart(2, "0");
-  return `manish-image-to-pdf-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.pdf`;
+  return `icreatepdf-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.pdf`;
 }

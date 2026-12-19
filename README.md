@@ -1,4 +1,4 @@
-# Manish Image To PDF
+# iCreatePDF
 
 Free online image-to-PDF converter. Convert Images to PDF – Simple, Fast & Free.
 All processing happens in your browser. Images are never uploaded, stored, or sent anywhere. No login, no paid APIs, no environment variables.
@@ -25,14 +25,14 @@ Requires Node.js 18.17 or newer.
 ## Deploy to GitHub and Vercel
 1. Create a repository on GitHub, then:
    ```bash
-   git init && git add . && git commit -m "Manish Image To PDF"
+   git init && git add . && git commit -m "iCreatePDF"
    git branch -M main
-   git remote add origin https://github.com/<you>/manish-image-to-pdf.git
+   git remote add origin https://github.com/<you>/icreatepdf.git
    git push -u origin main
    ```
 2. Go to vercel.com, choose **Add New → Project**, and import the repository.
 3. Keep the detected Next.js settings and click **Deploy**. No environment variables are needed.
-4. In **Settings → Domains**, set the project name or domain to `manish-image-to-pdf.vercel.app` if available.
+4. In **Settings → Domains**, set the project name or domain to `icreatepdf.vercel.app` if available.
 
 ## Notes
 - Images larger than 5000 px on the longest side are scaled down to keep mobile memory safe. PNGs stay lossless; JPG/WEBP are re-encoded as JPEG at 95% quality.

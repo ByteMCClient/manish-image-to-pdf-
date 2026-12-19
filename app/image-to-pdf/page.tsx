@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Converter from "@/components/Converter";
 import SiteHeader from "@/components/SiteHeader";
 
-export const metadata: Metadata = { title: "Image to PDF – Manish Image To PDF", description: "Convert JPG, PNG and WEBP images to a PDF in your browser." };
+export const metadata: Metadata = { title: "Image to PDF", description: "Convert JPG, PNG and WEBP images to a PDF in your browser." };
 
 const steps = ["Drop or browse your JPG, PNG or WEBP images. You can add more later.", "Drag the handle on each page to reorder, or delete pages you don't need.", "Choose A4 or fit-to-image, orientation and margin.", "Tap Generate PDF, then Download PDF."];
 

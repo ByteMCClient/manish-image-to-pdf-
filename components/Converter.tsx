@@ -221,7 +221,7 @@ export default function Converter() {
             </div>
             <div>
               <label htmlFor="fname" className="mb-2 block text-sm font-medium text-slate-700">File name</label>
-              <input id="fname" value={filename} onChange={(e) => setFilename(e.target.value)} placeholder="manish-image-to-pdf-date.pdf" maxLength={100}
+              <input id="fname" value={filename} onChange={(e) => setFilename(e.target.value)} placeholder="icreatepdf-date.pdf" maxLength={100}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-brand-500" />
             </div>
           </div>

@@ -6,7 +6,7 @@ import { TOOLS } from "@/lib/tools";
 export function generateStaticParams() { return TOOLS.map((t) => ({ slug: t.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const t = TOOLS.find((x) => x.slug === params.slug);
-  return { title: `${t?.title ?? "PDF tool"} – Manish Image To PDF`, description: t?.desc };
+  return { title: t?.title ?? "PDF tool", description: t?.desc };
 }
 
 export default function ToolPage({ params }: { params: { slug: string } }) {
