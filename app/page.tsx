@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Lock } from "lucide-react";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import { ALIASES, IMAGE_PAGES } from "@/lib/seo";
 import SiteHeader from "@/components/SiteHeader";
 import ToolsGrid from "@/components/ToolsGrid";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -26,6 +28,10 @@ export default function Home() {
           <h2 id="why-h" className="text-2xl font-bold text-slate-900">Free online PDF tools that respect your privacy</h2>
           <p className="mt-3 leading-relaxed">{SITE_NAME} gives you the PDF tools people use every day: convert JPG, PNG and WEBP images to PDF, turn Word documents into PDF, merge and split PDF files, compress a PDF, rotate and crop pages, add page numbers and watermarks, and export PDF pages as JPG images.</p>
           <p className="mt-3 leading-relaxed">Everything runs inside your browser on your phone or computer. Your files are never uploaded, there is nothing to install, and you do not need an account.</p>
+          <h3 className="mt-8 font-semibold text-slate-900">Popular searches</h3>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {[...Object.entries(IMAGE_PAGES).map(([k, v]) => [`/${k}`, v.h1]), ...Object.entries(ALIASES).map(([k, v]) => [`/${k}`, v.h1])].map(([h, l]) => <li key={h}><Link href={h} className="rounded-full border border-slate-200 px-3 py-1 text-brand-700 hover:border-brand-500">{l}</Link></li>)}
+          </ul>
         </section>
       </main>
     </div>
